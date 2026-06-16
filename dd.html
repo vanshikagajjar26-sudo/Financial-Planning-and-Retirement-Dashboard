@@ -1,0 +1,379 @@
+<style>
+  .data-dictionary {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+  
+  .table-container {
+    margin-bottom: 30px;
+  }
+  
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  
+  .table-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0 5px 0;
+  }
+  
+  .table-description {
+    margin-bottom: 10px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  
+  th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  th {
+    background-color: #f2f2f2;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+</style>
+
+<div class="data-dictionary">
+  <div class="title">Data Dictionary</div>
+  
+  <div class="table-container">
+    <div class="table-title">User Table</div>
+    <div class="table-description">Table Name: User</div>
+    <div class="table-description">Description: Stores user information and profile settings.</div>
+    <table>
+      <tr>
+        <th>SR No</th>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Length</th>
+        <th>Constraints</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>UserID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>PK</td>
+        <td>Unique identifier for each user.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Username</td>
+        <td>VARCHAR</td>
+        <td>50</td>
+        <td>UNIQUE, NN</td>
+        <td>User's chosen username.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Email</td>
+        <td>VARCHAR</td>
+        <td>100</td>
+        <td>UNIQUE, NN</td>
+        <td>User's email for notifications.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Password</td>
+        <td>VARCHAR</td>
+        <td>255</td>
+        <td>NN</td>
+        <td>Encrypted user password.</td>
+      </tr>
+
+      <tr>
+        <td>5</td>
+        <td>ContactNumber</td>
+        <td>VARCHAR</td>
+        <td>15</td>
+        <td>NN</td>
+        <td>User's contact number for alerts.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Preferences</td>
+        <td>JSON</td>
+        <td>-</td>
+        <td>NULL</td>
+        <td>User-specific settings and preferences.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="table-container">
+    <div class="table-title">FinancialGoal Table</div>
+    <div class="table-description">Table Name: FinancialGoal</div>
+    <div class="table-description">Description: Manages user-defined financial goals and associated data.</div>
+    <table>
+      <tr>
+        <th>SR No</th>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Length</th>
+        <th>Constraints</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>GoalID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>PK</td>
+        <td>Unique identifier for each financial goal.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>UserID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>FK (User)</td>
+        <td>References the user for the financial goal.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>GoalName</td>
+        <td>VARCHAR</td>
+        <td>100</td>
+        <td>NN</td>
+        <td>Name of the financial goal.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>TargetAmount</td>
+        <td>DECIMAL</td>
+        <td>15,2</td>
+        <td>NN</td>
+        <td>Financial target to achieve.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>StartDate</td>
+        <td>DATE</td>
+        <td>-</td>
+        <td>NN</td>
+        <td>Date when the goal was set.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>TargetDate</td>
+        <td>DATE</td>
+        <td>-</td>
+        <td>NN</td>
+        <td>Intended completion date for the goal.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>CurrentProgress</td>
+        <td>DECIMAL</td>
+        <td>15,2</td>
+        <td>NULL</td>
+        <td>Current savings or progress toward the goal.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="table-container">
+    <div class="table-title">RetirementPlanning Table</div>
+    <div class="table-description">Table Name: RetirementPlanning</div>
+    <div class="table-description">Description: Contains data for user retirement projections and plans.</div>
+    <table>
+      <tr>
+        <th>SR No</th>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Length</th>
+        <th>Constraints</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>PlanID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>PK</td>
+        <td>Unique identifier for each retirement plan.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>UserID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>FK (User)</td>
+        <td>Links plan to a specific user.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>CurrentSavings</td>
+        <td>DECIMAL</td>
+        <td>15,2</td>
+        <td>NN</td>
+        <td>Current amount saved for retirement.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>CurrentAge</td>
+        <td>INT</td>
+        <td>3</td>
+        <td>NN</td>
+        <td>User's age for retirement projections.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>RetirementAge</td>
+        <td>INT</td>
+        <td>3</td>
+        <td>NN</td>
+        <td>Age at which the user plans to retire.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>ExpectedExpenses</td>
+        <td>DECIMAL</td>
+        <td>15,2</td>
+        <td>NN</td>
+        <td>Expected monthly expenses after retirement.</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>ProjectedIncome</td>
+        <td>DECIMAL</td>
+        <td>15,2</td>
+        <td>NN</td>
+        <td>Expected income during retirement.</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>InflationRate</td>
+        <td>FLOAT</td>
+        <td>-</td>
+        <td>NN</td>
+        <td>Expected inflation rate for future expenses.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="table-container">
+    <div class="table-title">Calculator Table</div>
+    <div class="table-description">Table Name: Calculator</div>
+    <div class="table-description">Description: Stores data related to financial calculations and settings.</div>
+    <table>
+      <tr>
+        <th>SR No</th>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Length</th>
+        <th>Constraints</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>CalculatorID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>PK</td>
+        <td>Unique identifier for each calculator entry.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>UserID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>FK (User)</td>
+        <td>Links calculator settings to a specific user.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>CalculationType</td>
+        <td>VARCHAR</td>
+        <td>50</td>
+        <td>NN</td>
+        <td>Type of calculation (e.g., ROI, EMI).</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>InputParameters</td>
+        <td>JSON</td>
+        <td>-</td>
+        <td>NN</td>
+        <td>JSON containing input values for calculation.</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Result</td>
+        <td>DECIMAL</td>
+        <td>15,2</td>
+        <td>NULL</td>
+        <td>Result of the financial calculation.</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>Date</td>
+        <td>DATETIME</td>
+        <td>-</td>
+        <td>NN</td>
+        <td>Date and time when the calculation was made.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="table-container">
+    <div class="table-title">Feedback Table</div>
+    <div class="table-description">Table Name: Feedback</div>
+    <div class="table-description">Description: Stores user feedback records.</div>
+    <table>
+      <tr>
+        <th>SR No</th>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Length</th>
+        <th>Constraints</th>
+        <th>Description</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>FeedbackID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>PK</td>
+        <td>Unique identifier for each feedback.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>UserID</td>
+        <td>INT</td>
+        <td>10</td>
+        <td>FK (User)</td>
+        <td>References the user providing feedback.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Description</td>
+        <td>VARCHAR</td>
+        <td>500</td>
+        <td>NN</td>
+        <td>User's feedback content.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Date</td>
+        <td>DATETIME</td>
+        <td>-</td>
+        <td>NN</td>
+        <td>Date and time when feedback was submitted.</td>
+      </tr>
+    </table>
+  </div>
+</div>

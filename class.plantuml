@@ -1,0 +1,66 @@
+@startuml
+
+class User {
+  . + userId: int
+  . +username: String
+  . +email: String
+  . +password: String
+  . +age: int
+  . +contact_num: int
+  . +approx_income: int
+  . -register(): void
+  . -login(): void
+  . -getFinancialGoal(): void
+  . -viewRetirementPlan(): void
+  . -updateCalculators(): void
+  . -receiveNotifications(): void
+}
+
+class Feedback {
+  feedback_id: int
+  user_id: int
+  feedback(): void
+}
+
+class FinancialGoal {
+  GoalId: int
+  userId: int
+  GoalName: String
+  TargetAmt: Decimal
+  StartDate: DATE
+  EndDate: DATE
+  currentProgress(): void
+  createGoal(): void
+  calculateRequiredSavings(): double
+  updateGoal(): void
+}
+
+class Calculator {
+  userId: int
+  calculation_type: calculationType
+  results: Dict
+  date: datetime
+  calculateROI(): double
+  notify(): void
+  adjustForInflation(): double
+  calculateEMI(): double
+}
+
+class RetirementPlanning {
+  PlanId: int
+  userId: int
+  CurrentSavings: Decimal
+  Retirementage: int
+  Expected_expenses: Decimal
+  generate_projections(): void
+  track_investments(): void
+  visualize_timeline(): void
+  calculateRequiredMonthlySavings(): double
+}
+
+User "1" -- "*" FinancialGoal
+User "1" -- "1" Calculator
+User "1" -- "*" RetirementPlanning
+User "1" -- "*" Feedback
+
+@enduml
